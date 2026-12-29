@@ -1,0 +1,13 @@
+ID,Probe point,Expected result,Pass
+1,U1 /RESET,Releases cleanly after reset,
+2,U1 CLK,Stable clock at the intended frequency,
+3,U11 pin 7 /HIGH_WIN,Asserts during high-ROM accesses,
+4,U25A pin 3 /CS_ROM_L,Asserts for low-byte ROM accesses,
+5,U25B pin 6 /CS_ROM_H,Asserts for high-byte ROM accesses,
+6,U14A pin 3 /MEM_ACK,Asserts for ROM cycles,
+7,U17A pin 3 /DTACK,Asserts during acknowledged ROM cycles,
+8,U29 pin 7 /CS_LED,Asserts during the LED address access,
+9,D2 cathode,Low while LED address is selected,
+10,U14B pin 4,Tied HIGH to +5V,
+11,U14B pin 6 /IO_ACK_ALL,Asserts low during LED address access,
+12,U25D pin 13,Receives /IO_ACK_ALL from U14B pin 6,

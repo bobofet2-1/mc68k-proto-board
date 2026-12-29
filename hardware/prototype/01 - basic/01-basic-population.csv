@@ -1,0 +1,24 @@
+Reference,Value,Populate,Reason
+U1,68000D,YES,CPU under test
+U2,LM555xN,YES,Existing clock/reset support
+U3-U7,74LS373/74LS245,YES,Existing CPU bus interface
+U9,74LS04,YES,ROM byte-lane polarity and decode support
+U10,74LS04,YES,ROM/RAM polarity and acknowledge support
+U11,74LS138,YES,High/low address-window decode
+U13C/U13D,74LS00,YES,ROM acknowledge generation
+U14C/U14A/U14B,74LS08,YES,ROM selection, memory acknowledge, and LED-only acknowledge
+U15/U16,28C256,YES,High ROM byte pair
+U17A,74LS32,YES,Final /DTACK generation
+U18C/U18D,74LS32,YES,Overlay and low-window decode retained from v5
+U24A,74LS74,YES,Overlay state; current schematic designator
+U25A/U25B/U25D,74LS00,YES,ROM byte-lane and acknowledge combine
+U10C,74LS04,YES,Final acknowledge polarity
+U26D,74LS00,YES,Low-window decode retained from v5
+U29,74LS138,YES,LED address decode
+D2,LED,YES,Address activity indicator
+R18,680,YES,LED current limiting resistor
+U12/U20,628128,DNP,RAM deferred
+IC1,MC68681P,DNP,DUART deferred
+U31,DS12887,DNP,RTC deferred
+LCD circuitry,,DNP,Peripheral deferred
+U13A/U13B/U10A/U10B,74xx,DNP,Peripheral acknowledge deferred; tie U14B pin 4 HIGH

@@ -6,7 +6,7 @@ This is the minimum-chip-count memory bring-up design.
 
 - Keep U11 and U29 as the existing 74LS138 address decoders.
 - Repurpose the indicated gate sections in the existing 74LS00, 74LS04, 74LS08, and 74LS32 packages.
-- Add only U32, a 74LS74, and its 100 nF local bypass capacitor.
+- Add only U24, a 74LS74, and its 100 nF local bypass capacitor.
 - Acknowledge ROM, RAM, and the overlay-control page only.
 - Do not connect DUART, LCD, RTC, or other I/O into `/DTACK` until reset-vector reads, permanent-ROM execution, overlay handoff, and RAM reads/writes work.
 
@@ -50,11 +50,11 @@ MEM_READY         = NAND(/ROM_SELECT, /RAM_SELECT)
 
 Here `LOW_WIN`, `ROM_SELECT`, `LDS`, and `UDS` without a slash are the active-high inverses of their active-low counterparts.
 
-## U32: the only new logic package
+## U24: the only new logic package
 
-Install a 74LS74 as U32. Use flip-flop A for overlay state.
+Install a 74LS74 as U24. Use flip-flop A for overlay state.
 
-| U32A pin | Net | Purpose |
+| U24A pin | Net | Purpose |
 |---:|---|---|
 | 1, `/CLR` | `+5V` | Keep asynchronous clear inactive |
 | 2, `D` | `OVL_D` | Next overlay state |
@@ -65,9 +65,9 @@ Install a 74LS74 as U32. Use flip-flop A for overlay state.
 | 7 | GND | Supply |
 | 14 | `+5V` | Supply |
 
-Fit a 100 nF ceramic capacitor directly between U32 pins 14 and 7.
+Fit a 100 nF ceramic capacitor directly between U24 pins 14 and 7.
 
-Tie every unused U32B input to a defined logic level. Do not leave TTL inputs floating.
+Tie every unused U24B input to a defined logic level. Do not leave TTL inputs floating.
 
 ## Gate reassignment and pin wiring
 
@@ -80,18 +80,18 @@ Before moving a signal, remove the old wire and net label from that gate pin. Do
 | U18C, 74LS32 | 9 | `/OVL_CONTROL_PAGE`, U29 pin 12 |
 | U18C, 74LS32 | 10 | CPU `R/W` |
 | U18C, 74LS32 | 8 | `OVL_KEEP` |
-| U14D, 74LS08 | 12 | `OVL`, U32A pin 5 |
+| U14D, 74LS08 | 12 | `OVL`, U24A pin 5 |
 | U14D, 74LS08 | 13 | `OVL_KEEP`, U18C pin 8 |
-| U14D, 74LS08 | 11 | `OVL_D`, U32A pin 2 |
+| U14D, 74LS08 | 11 | `OVL_D`, U24A pin 2 |
 
-The page is harmless on reads because `R/W=1` keeps `OVL_D=OVL`. A write in the page drives `OVL_D=0`; the rising edge of `/AS` clocks the zero into U32A. Only the next reset can set `OVL` again.
+The page is harmless on reads because `R/W=1` keeps `OVL_D=OVL`. A write in the page drives `OVL_D=0`; the rising edge of `/AS` clocks the zero into U24A. Only the next reset can set `OVL` again.
 
 ### ROM window selection
 
 | Gate | Pin | Connect to |
 |---|---:|---|
 | U18D, 74LS32 | 12 | `/LOW_WIN`, U11 pin 15 |
-| U18D, 74LS32 | 13 | `/OVL`, U32A pin 6 |
+| U18D, 74LS32 | 13 | `/OVL`, U24A pin 6 |
 | U18D, 74LS32 | 11 | `/LOW_ROM_ALIAS` |
 | U14C, 74LS08 | 9 | `/HIGH_WIN`, U11 pin 7 |
 | U14C, 74LS08 | 10 | `/LOW_ROM_ALIAS`, U18D pin 11 |
@@ -106,7 +106,7 @@ The page is harmless on reads because `R/W=1` keeps `OVL_D=OVL`. A write in the 
 | U10D, 74LS04 | 9 | `/LOW_WIN`, U11 pin 15 |
 | U10D, 74LS04 | 8 | `LOW_WIN` |
 | U26D, 74LS00 | 12 | `LOW_WIN`, U10D pin 8 |
-| U26D, 74LS00 | 13 | `/OVL`, U32A pin 6 |
+| U26D, 74LS00 | 13 | `/OVL`, U24A pin 6 |
 | U26D, 74LS00 | 11 | `/RAM_SELECT` |
 
 At reset `/OVL=0`, so `/RAM_SELECT=1` and RAM is disabled. After the control-page write, `/OVL=1`, so `/RAM_SELECT` follows the low U11 window.
